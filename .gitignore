@@ -72,6 +72,10 @@ models/
 # Experiment backups and deployment packages
 experiments/
 artifacts/
+*_backup.py
+
+# Duplicate of databricks_app_v5/ created by workspace export
+databricks_notebooks/databricks_app_v5/
 
 # Reports pending publication review
 reports/
