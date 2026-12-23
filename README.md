@@ -129,15 +129,15 @@ Candidate sentences are restricted to the GRID grammar, which reduces invalid ou
 
 The system evolved through three experimental stages.
 
-| Experiment | Key Change | Validation WER |
-|:---|:---|---:|
-| V1 | Initial CNN-BiLSTM baseline with grammar decoding | 34.05% |
-| V2 | Expanded speaker coverage and model optimisation | 12.92% |
-| V3 | Position-aware attention and hybrid decoding | **12.53%** |
+| Experiment | Key Change | Validation WER | Validation CER | Sentence Accuracy |
+|:---|:---|---:|---:|---:|
+| V1 | Initial CNN-BiLSTM baseline with grammar decoding | 34.05% | 25.17% | 7.30% |
+| V2 | Expanded speaker coverage and model optimisation | 12.92% | **7.65%** | 42.60% |
+| V3 | Position-aware attention and hybrid decoding | **12.53%** | 7.88% | **44.60%** |
 
 ![Model Evolution](docs/screenshots/model_evolution.webp)
 
-The largest improvement came from expanding speaker coverage. The final architecture introduced a smaller additional improvement through targeted supervision and hybrid decoding.
+The largest improvement came from expanding speaker coverage. The final architecture introduced a smaller additional improvement in WER and sentence accuracy through targeted supervision and hybrid decoding, while CER was slightly higher than V2.
 
 Across the complete development process, validation WER decreased by 63.19% relative to the initial baseline.
 
@@ -196,6 +196,8 @@ The application also exposes alternative decoder predictions, position-level pro
 
 ![Single Inference](docs/screenshots/single_inference.webp)
 
+In the example above, the video `bbar4p.mpg` is transcribed as **"bin blue at r four please"**, with 100% lip detection, a grammar-valid sentence and 1,138 ms processing time on Databricks CPU.
+
 ### Prediction inspection
 
 Individual word predictions can be inspected alongside the position-head probabilities.
@@ -204,9 +206,9 @@ These probabilities are useful for examining model behaviour but are not calibra
 
 ![Word Predictions](docs/screenshots/word_predictions.webp)
 
-Each prediction, including alternative decoder outputs, preprocessing details and latency, can be downloaded as JSON.
+For this example, all six position heads agree with the final transcript. The letter position has the lowest head probability (86.21%), consistent with letters being the hardest sentence component.
 
-![Prediction Export](docs/screenshots/prediction_export.webp)
+Each prediction, including alternative decoder outputs, preprocessing details, processing latency and warnings, can be downloaded as JSON.
 
 ### Batch inference
 
@@ -215,6 +217,8 @@ The application supports multiple video uploads, independent file validation, in
 ![Batch Upload](docs/screenshots/batch_upload.webp)
 
 ![Batch Inference](docs/screenshots/batch_results.webp)
+
+In this batch of 10 videos (3.79 MB), all 10 were processed successfully with 100% grammar-valid output and 100% lip detection, in 11.20 s total.
 
 Results can be exported in CSV and JSON formats for downstream analysis.
 
@@ -276,7 +280,13 @@ Video preprocessing accounts for a substantial proportion of cloud processing ti
 
 The tensor-only benchmark excludes video decoding and mouth extraction. Application pipeline measurements exclude browser upload and network latency.
 
-![Batch Latency](docs/screenshots/batch_latency.webp)
+### Cloud batch latency
+
+Measured in the deployed Databricks App on a batch of 10 videos:
+
+| Minimum | Median | Mean | P95 | Maximum |
+|---:|---:|---:|---:|---:|
+| 1,081.82 ms | 1,103.47 ms | 1,118.71 ms | 1,180.70 ms | 1,188.59 ms |
 
 ### Application testing
 
