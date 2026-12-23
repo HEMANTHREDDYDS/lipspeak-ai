@@ -1,4 +1,3 @@
-cat > README.md <<'EOF'
 # LipSpeak AI
 
 **Visual Speech Recognition · Deep Learning · MLOps**
@@ -13,7 +12,7 @@ Built with PyTorch, OpenCV and MediaPipe, with an end-to-end model lifecycle man
 ![MLflow](https://img.shields.io/badge/MLflow-Model_Tracking-0194E2?style=flat-square&logo=mlflow&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Application-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 
-![LipSpeak AI](docs/screenshots/batch_inference_home.webp)
+![LipSpeak AI application home](docs/screenshots/application_home.webp)
 
 ---
 
@@ -74,6 +73,8 @@ Each video is transformed into a normalised tensor of shape `B × 1 × 75 × 64 
 
 The final model contains 1,460,399 parameters.
 
+![Deep learning pipeline](docs/screenshots/deep_learning_pipeline.webp)
+
 ## Engineering Decisions
 
 ### Speaker generalisation
@@ -90,6 +91,8 @@ I expanded the training corpus to twenty speakers while retaining the original v
 | Total | 21,980 | 22 |
 
 Twenty videos were excluded during preprocessing because they did not meet the extraction quality requirements.
+
+![Dataset information](docs/screenshots/dataset_information.webp)
 
 ### Position-aware supervision
 
@@ -161,6 +164,14 @@ The hybrid decoder produced the lowest observed test WER. However, the improveme
 
 Letters remain one of the more challenging sentence components because multiple speech sounds can produce similar visible mouth movements.
 
+### Error distribution
+
+![Error Distribution](docs/evaluation/error_distribution.png)
+
+### Validation vs test
+
+![Validation vs Test](docs/evaluation/validation_vs_test.png)
+
 ### Statistical uncertainty
 
 | Metric | Estimate | 95% Bootstrap CI |
@@ -193,9 +204,15 @@ These probabilities are useful for examining model behaviour but are not calibra
 
 ![Word Predictions](docs/screenshots/word_predictions.webp)
 
+Each prediction, including alternative decoder outputs, preprocessing details and latency, can be downloaded as JSON.
+
+![Prediction Export](docs/screenshots/prediction_export.webp)
+
 ### Batch inference
 
 The application supports multiple video uploads, independent file validation, individual error handling and downloadable prediction results.
+
+![Batch Upload](docs/screenshots/batch_upload.webp)
 
 ![Batch Inference](docs/screenshots/batch_results.webp)
 
@@ -244,6 +261,8 @@ A scheduled Databricks workflow orchestrates report ingestion and monitoring tab
 
 Monitoring currently operates on offline evaluation snapshots rather than live inference telemetry.
 
+![MLOps and Limitations](docs/screenshots/mlops_and_limitations.webp)
+
 ## Inference Performance
 
 | Environment | Mean Processing Time |
@@ -256,6 +275,8 @@ Monitoring currently operates on offline evaluation snapshots rather than live i
 Video preprocessing accounts for a substantial proportion of cloud processing time.
 
 The tensor-only benchmark excludes video decoding and mouth extraction. Application pipeline measurements exclude browser upload and network latency.
+
+![Batch Latency](docs/screenshots/batch_latency.webp)
 
 ### Application testing
 
@@ -279,7 +300,8 @@ lipspeak-ai/
 ├── lipspeak/             # Training, models and decoding
 ├── production/           # Video inference pipeline
 ├── backend/              # FastAPI interface
-├── databricks_app_v5/     # Streamlit cloud application
+├── databricks_app_v5/    # Streamlit cloud application
+├── databricks_notebooks/ # Databricks MLflow, registry and Delta pipelines
 ├── mlops/                # Model packaging and deployment
 ├── configs/              # Experiment configurations
 ├── testing/              # Application evaluation utilities
@@ -404,4 +426,3 @@ Raw video data, model binaries, private credentials and local experiment artifac
 **Hemanth Kumar Reddy**
 
 Applied Machine Learning · Computer Vision · MLOps
-EOF
