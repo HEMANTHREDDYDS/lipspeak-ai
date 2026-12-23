@@ -1,0 +1,49 @@
+# LipSpeak AI
+# Local development environment
+# Python 3.11.18
+
+# Deep Learning
+torch==2.16.0
+torchvision==0.29.2
+torchinfo==1.8.0
+
+# Computer Vision
+mediapipe==1.5.0
+opencv-contrib-python==5.1.0.95
+
+# Data Processing
+numpy==2.4.6
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.17.1
+
+# Machine Learning
+scikit-learn==1.9.1
+joblib==1.6.0
+jiwer==4.0.0
+
+# Visualisation
+matplotlib==3.11.2
+seaborn==0.13.2
+Pillow==13.0.0
+
+# MLOps
+mlflow==3.18.2
+databricks-sdk==0.178.0
+
+# Backend API
+fastapi==0.168.3
+uvicorn==0.58.0
+pydantic==2.14.4
+python-multipart==0.0.37
+
+# Utilities
+tqdm==4.70.2
+requests==2.34.2
+python-dotenv==1.2.4
+PyYAML==6.0.5
+protobuf==7.37.1
+
+# Testing
+pytest==9.2.0
+httpx==0.29.0

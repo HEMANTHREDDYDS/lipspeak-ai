@@ -1,0 +1,93 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+.databrickscfg
+.databricks/
+credentials.json
+secrets.json
+*.pem
+*.key
+*.p12
+
+# Datasets and inference videos
+data/
+*.mpg
+*.mpeg
+*.mp4
+*.avi
+*.mov
+*.m4v
+*.npz
+*.npy
+*.parquet
+
+# Archives and temporary files
+*.zip
+*.tar
+*.gz
+*.part
+*.tmp
+*.log
+
+# MLflow local tracking
+mlruns/
+mlartifacts/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Model checkpoints and pretrained weights
+models/
+*.pt
+*.pth
+*.h5
+*.onnx
+*.ckpt
+*.safetensors
+*.task
+*.joblib
+*.pkl
+
+# Experiment backups and deployment packages
+experiments/
+artifacts/
+
+# Reports pending publication review
+reports/
+
+# Build and distribution
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node dependencies
+node_modules/
+
+# Application temporary files
+.streamlit/secrets.toml
+uploads/
+temp/
+tmp/
