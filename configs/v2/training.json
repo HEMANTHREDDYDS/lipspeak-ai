@@ -1,0 +1,57 @@
+
+{
+    "project_name": "LipSpeak AI",
+    "experiment_name": "LipSpeak-AI-V2",
+    "run_name": "LipSpeakNet-V2-Expanded-Baseline",
+    "dataset_version": "v2",
+    "seed": 42,
+
+    "data": {
+        "train_path": "data/processed/v2/splits/train_encoded.csv",
+        "validation_path": "data/processed/v2/splits/validation_encoded.csv",
+        "test_path": "data/processed/v2/splits/test_encoded.csv",
+        "frames": 75,
+        "height": 64,
+        "width": 128,
+        "channels": 1,
+        "augmentation": "basic"
+    },
+
+    "model": {
+        "name": "LipSpeakNet",
+        "vocab_size": 28,
+        "cnn_channels": [32, 64, 96],
+        "feature_dim": 256,
+        "lstm_hidden_size": 128,
+        "lstm_layers": 2,
+        "bidirectional": true,
+        "dropout": 0.3
+    },
+
+    "training": {
+        "device": "auto",
+        "ctc_device": "auto",
+        "batch_size": 16,
+        "num_workers": 2,
+        "epochs": 50,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0001,
+        "gradient_clip": 5.0,
+        "gradient_accumulation_steps": 1,
+        "early_stopping_patience": 10,
+        "blank_id": 0
+    },
+
+    "scheduler": {
+        "factor": 0.5,
+        "patience": 3,
+        "min_lr": 0.000001
+    },
+
+    "paths": {
+        "checkpoint_dir": "models/v2/checkpoints",
+        "report_dir": "reports/v2/training",
+        "tokenizer_path": "models/v2/tokenizer.json",
+        "tracking_uri": "sqlite:///mlflow.db"
+    }
+}

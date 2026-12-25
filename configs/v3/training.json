@@ -1,0 +1,55 @@
+
+{
+    "project_name": "LipSpeak AI",
+    "experiment_name": "LipSpeak-AI-V3",
+    "run_name": "LipSpeakNet-V3-Weighted-Multitask",
+    "dataset_version": "v3",
+    "seed": 42,
+    "model": {
+        "vocab_size": 28,
+        "cnn_channels": [32, 64, 96],
+        "feature_dim": 256,
+        "lstm_hidden_size": 128,
+        "lstm_layers": 2,
+        "attention_dim": 128,
+        "dropout": 0.3,
+        "position_classes": [4, 4, 4, 25, 10, 4]
+    },
+    "training": {
+        "batch_size": 16,
+        "num_workers": 2,
+        "epochs": 10,
+        "warmup_epochs": 2,
+        "backbone_learning_rate": 0.00003,
+        "head_learning_rate": 0.0003,
+        "weight_decay": 0.0001,
+        "gradient_clip": 5.0,
+        "early_stopping_patience": 5,
+        "augmentation": "basic",
+        "ctc_device": "auto"
+    },
+    "loss": {
+        "blank_id": 0,
+        "auxiliary_weight": 0.5,
+        "position_weights": [
+            1.0,
+            1.0,
+            1.5,
+            2.5,
+            1.0,
+            1.5
+        ]
+    },
+    "scheduler": {
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 0.000001
+    },
+    "paths": {
+        "pretrained_checkpoint": "models/v3/pretrained/v2_epoch32.pt",
+        "checkpoint_dir": "models/v3/checkpoints",
+        "report_dir": "reports/v3/training",
+        "tracking_uri": "sqlite:///mlflow.db",
+        "position_tokenizer": "models/v3/position_tokenizer.json"
+    }
+}

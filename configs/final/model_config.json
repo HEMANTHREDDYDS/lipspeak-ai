@@ -1,0 +1,62 @@
+{
+    "project_name": "LipSpeak AI",
+    "model_name": "LipSpeakNetV3",
+    "model_version": "3.0.0",
+    "checkpoint_epoch": 7,
+    "checkpoint_path": "models/final/lipspeak_v3_final.pt",
+    "architecture": {
+        "vocab_size": 28,
+        "cnn_channels": [
+            32,
+            64,
+            96
+        ],
+        "feature_dim": 256,
+        "lstm_hidden_size": 128,
+        "lstm_layers": 2,
+        "attention_dim": 128,
+        "dropout": 0.3,
+        "position_classes": [
+            4,
+            4,
+            4,
+            25,
+            10,
+            4
+        ]
+    },
+    "input": {
+        "channels": 1,
+        "frames": 75,
+        "height": 64,
+        "width": 128,
+        "normalization_mean": 0.5,
+        "normalization_std": 0.5
+    },
+    "decoder": {
+        "decoder": "hybrid",
+        "beam_width": 5,
+        "candidate_count": 8,
+        "beta": 3.0,
+        "grammar_constrained": true
+    },
+    "dataset": {
+        "name": "GRID Corpus",
+        "version": "v3",
+        "training_samples": 19980,
+        "validation_samples": 1000,
+        "training_speakers": 20,
+        "validation_speaker": "s5",
+        "test_speaker": "s6"
+    },
+    "validation_metrics": {
+        "wer": 0.1253333333,
+        "cer": 0.0788432022,
+        "sentence_accuracy": 0.446,
+        "correct_sentences": 446,
+        "valid_sentence_rate": 1.0,
+        "processing_ms_per_video": 14.371516709
+    },
+    "test_evaluation_completed": false,
+    "frozen_at_utc": "2026-12-22T15:00:53.507386+00:00"
+}
