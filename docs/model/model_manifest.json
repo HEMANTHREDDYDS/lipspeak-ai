@@ -1,0 +1,25 @@
+{
+    "model_version": "3.0.0",
+    "checkpoint_epoch": 7,
+    "source_checkpoint": "experiments/v3_multitask/models/best_position_model.pt",
+    "final_checkpoint": "models/final/lipspeak_v3_final.pt",
+    "checkpoint_size_mb": 5.600674629211426,
+    "sha256": "1d44d3832997c0a560b39b1e8fde611f44e14786f7f975b1768b5baa5a3de013",
+    "decoder": {
+        "decoder": "hybrid",
+        "beam_width": 5,
+        "candidate_count": 8,
+        "beta": 3.0,
+        "grammar_constrained": true
+    },
+    "validation_metrics": {
+        "wer": 0.1253333333,
+        "cer": 0.0788432022,
+        "sentence_accuracy": 0.446,
+        "correct_sentences": 446,
+        "valid_sentence_rate": 1.0,
+        "processing_ms_per_video": 14.371516709
+    },
+    "test_dataset_loaded": false,
+    "model_frozen": true
+}

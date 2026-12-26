@@ -1,0 +1,149 @@
+{
+    "positions": [
+        "command",
+        "colour",
+        "preposition",
+        "letter",
+        "digit",
+        "adverb"
+    ],
+    "vocabularies": {
+        "command": [
+            "bin",
+            "lay",
+            "place",
+            "set"
+        ],
+        "colour": [
+            "blue",
+            "green",
+            "red",
+            "white"
+        ],
+        "preposition": [
+            "at",
+            "by",
+            "in",
+            "with"
+        ],
+        "letter": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "q",
+            "r",
+            "s",
+            "t",
+            "u",
+            "v",
+            "x",
+            "y",
+            "z"
+        ],
+        "digit": [
+            "zero",
+            "one",
+            "two",
+            "three",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "eight",
+            "nine"
+        ],
+        "adverb": [
+            "again",
+            "now",
+            "please",
+            "soon"
+        ]
+    },
+    "num_classes": [
+        4,
+        4,
+        4,
+        25,
+        10,
+        4
+    ],
+    "word_to_id": {
+        "command": {
+            "bin": 0,
+            "lay": 1,
+            "place": 2,
+            "set": 3
+        },
+        "colour": {
+            "blue": 0,
+            "green": 1,
+            "red": 2,
+            "white": 3
+        },
+        "preposition": {
+            "at": 0,
+            "by": 1,
+            "in": 2,
+            "with": 3
+        },
+        "letter": {
+            "a": 0,
+            "b": 1,
+            "c": 2,
+            "d": 3,
+            "e": 4,
+            "f": 5,
+            "g": 6,
+            "h": 7,
+            "i": 8,
+            "j": 9,
+            "k": 10,
+            "l": 11,
+            "m": 12,
+            "n": 13,
+            "o": 14,
+            "p": 15,
+            "q": 16,
+            "r": 17,
+            "s": 18,
+            "t": 19,
+            "u": 20,
+            "v": 21,
+            "x": 22,
+            "y": 23,
+            "z": 24
+        },
+        "digit": {
+            "zero": 0,
+            "one": 1,
+            "two": 2,
+            "three": 3,
+            "four": 4,
+            "five": 5,
+            "six": 6,
+            "seven": 7,
+            "eight": 8,
+            "nine": 9
+        },
+        "adverb": {
+            "again": 0,
+            "now": 1,
+            "please": 2,
+            "soon": 3
+        }
+    },
+    "total_classes": 51
+}

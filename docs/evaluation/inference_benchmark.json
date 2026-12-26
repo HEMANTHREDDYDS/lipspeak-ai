@@ -1,0 +1,19 @@
+{
+    "device": "mps",
+    "batch_size": 16,
+    "samples": 1000,
+    "forward_seconds": 7.93220987598761,
+    "candidate_scoring_seconds": 6.0549409210070735,
+    "hybrid_selection_seconds": 0.0005777059741376434,
+    "greedy_seconds": 0.0051851310054189526,
+    "transfer_seconds": 0.1996130830157199,
+    "forward_ms_per_video": 7.93220987598761,
+    "candidate_scoring_ms_per_video": 6.0549409210070735,
+    "processing_ms_per_video": 13.987728502968821,
+    "processing_videos_per_second": 71.49123603505424,
+    "evaluation_wall_seconds": 15.92508325000017,
+    "evaluation_wall_ms_per_video": 15.925083250000169,
+    "includes_raw_video_preprocessing": false,
+    "includes_network_latency": false,
+    "batched_average_not_single_request_latency": true
+}
