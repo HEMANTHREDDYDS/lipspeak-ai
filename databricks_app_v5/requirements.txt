@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+streamlit>=1.40,<2
+databricks-sdk>=0.40,<1
+torch==2.7.1+cpu
+numpy==1.26.4
+pandas>=2.2,<3
+mediapipe==0.10.21
+opencv-contrib-python-headless==4.11.0.86
+protobuf>=4.25.3,<5
+jiwer>=3,<5
+matplotlib>=3.8,<4
+Pillow>=10,<12
+tqdm==4.67.1

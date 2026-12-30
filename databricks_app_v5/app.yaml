@@ -1,0 +1,19 @@
+command:
+  - python
+  - launch.py
+
+env:
+  - name: MODEL_ARTIFACT_VOLUME
+    valueFrom: model_artifacts
+
+  - name: LIPSPEAK_DEVICE
+    value: cpu
+
+  - name: OMP_NUM_THREADS
+    value: "2"
+
+  - name: MKL_NUM_THREADS
+    value: "2"
+
+  - name: PYTHONUNBUFFERED
+    value: "1"
